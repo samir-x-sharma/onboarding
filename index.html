@@ -57,14 +57,14 @@
     nav ul {
       display: flex;
       list-style: none;
-      gap: 1.25rem;
+      gap: 1.15rem;
       align-items: center;
     }
 
     nav a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 500;
       transition: color 0.2s ease;
     }
@@ -200,7 +200,7 @@
 
     .container { max-width: 1240px; margin: 0 auto; }
 
-    .section-head { max-width: 800px; margin-bottom: 2.2rem; }
+    .section-head { max-width: 820px; margin-bottom: 2.2rem; }
     .section-tag {
       font-family: var(--font-mono);
       font-size: 0.75rem;
@@ -230,7 +230,7 @@
 
     .card.gold-border { border-color: var(--border-gold); }
     .card h3 { font-family: var(--font-serif); font-size: 1.18rem; margin-bottom: 0.6rem; color: var(--text-primary); }
-    .card p { font-size: 0.89rem; color: var(--text-secondary); margin-bottom: 0.85rem; }
+    .card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.85rem; }
 
     .formula-box {
       background: #071021;
@@ -242,6 +242,62 @@
       color: var(--accent-cyan);
       margin: 0.85rem 0;
       overflow-x: auto;
+    }
+
+    .blog-article {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 2.25rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+
+    .blog-article h3 {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      color: var(--accent-gold);
+      margin-top: 1.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .blog-article h3:first-child { margin-top: 0; }
+
+    .blog-article p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.95rem;
+      max-width: 920px;
+    }
+
+    .pillar-box {
+      background: #071021;
+      border: 1px solid var(--border-subtle);
+      border-top: 2.5px solid var(--accent-cyan);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    .pillar-box strong {
+      color: var(--accent-gold);
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .pillar-box span {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .callout-quote {
+      background: rgba(212, 175, 55, 0.08);
+      border-left: 3.5px solid var(--accent-gold);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.25rem 0;
+      font-size: 0.91rem;
+      color: var(--text-primary);
     }
 
     .step-list {
@@ -354,7 +410,6 @@
       color: var(--text-secondary);
     }
 
-    /* Code Scanner Tabs */
     .code-tabs {
       display: flex;
       gap: 0.55rem;
@@ -389,9 +444,7 @@
       font-size: 0.75rem;
       cursor: pointer;
     }
-    .copy-btn:hover {
-      background: rgba(56, 189, 248, 0.14);
-    }
+    .copy-btn:hover { background: rgba(56, 189, 248, 0.14); }
     pre.code-block {
       background: #050b16;
       border: 1px solid var(--border-gold);
@@ -478,9 +531,10 @@
         <ul>
           <li><a href="#what-is-sofr">What is SOFR?</a></li>
           <li><a href="#advantages">Advantages</a></li>
+          <li><a href="#smooth-trends-blog">Deep-Dive Essay</a></li>
           <li><a href="#tutorial">User Guide</a></li>
           <li><a href="#calculator">Calculator</a></li>
-          <li><a href="#scanner">Python &amp; R Scanner</a></li>
+          <li><a href="#scanner">Python &amp; R</a></li>
           <li><a href="#references">Sources</a></li>
           <li><a href="mailto:ssharma.sdm@gmail.com?subject=SOFR%20Spread%20Onboarding%20Question" class="nav-cta">Ask Desk</a></li>
         </ul>
@@ -495,13 +549,12 @@
         <h1>Understanding <span>SOFR Futures</span> &amp; Calendar Spread Trading</h1>
         <p class="lead">
           A complete step-by-step onboarding guide from <strong>SDM Analytics LLC</strong> explaining how the
-          Secured Overnight Financing Rate (SOFR) works, why CME Three-Month SOFR (<code>SR3</code>) futures anchor
-          global short-term interest rate markets, and how independent traders use calendar spreads and open-core
-          Python/R scanners to isolate Federal Reserve policy expectations.
+          Secured Overnight Financing Rate (SOFR) works, why CME Three-Month SOFR (<code>SR3</code>) calendar spreads
+          trend smoothly for low-stress position holding, and how to screen setups with open-core Python &amp; R code.
         </p>
         <div class="hero-actions">
-          <a href="#tutorial" class="btn-primary">Start 5-Step Onboarding Guide</a>
-          <a href="#scanner" class="btn-secondary">Run Python &amp; R Spread Scanner</a>
+          <a href="#smooth-trends-blog" class="btn-primary">Read Smooth-Trend &amp; Win-Rate Guide</a>
+          <a href="#tutorial" class="btn-secondary">5-Step Desk Checklist</a>
         </div>
       </div>
 
@@ -521,6 +574,7 @@
     </div>
   </section>
 
+  <!-- Module 01: What is SOFR? -->
   <section id="what-is-sofr">
     <div class="container">
       <div class="section-head">
@@ -567,6 +621,7 @@
     </div>
   </section>
 
+  <!-- Module 02: Advantages -->
   <section id="advantages" style="background: var(--bg-secondary);">
     <div class="container">
       <div class="section-head">
@@ -637,10 +692,140 @@
     </div>
   </section>
 
-  <section id="tutorial">
+  <!-- Module 02B: Deep-Dive Tutorial Blog Post -->
+  <section id="smooth-trends-blog">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Module 03 // Practical Desk Walkthrough</span>
+        <span class="section-tag">Module 03 // In-Depth Tutorial Essay</span>
+        <h2>Why SOFR Calendar Spreads Trend Smoothly &amp; Deliver Consistent Monthly Win Rates</h2>
+        <p>
+          <em>By Samir Sharma, Founder &amp; Principal Researcher &bull; SDM Analytics LLC (New York, NY) &bull; Practical Desk Guide</em>
+        </p>
+      </div>
+
+      <article class="blog-article">
+        <h3>1. The Trader’s Real Enemy: Intraday Whipsaws vs. Structural Curve Persistence</h3>
+        <p>
+          Ask any experienced retail futures trader why they miss their best trades, and the answer is almost always the same:
+          <strong>they got shaken out by intraday noise before the move finished</strong>. In outright E-mini S&amp;P 500
+          (<code>ES</code>), 10-Year Treasury Notes (<code>ZN</code>), or outright Three-Month SOFR (<code>SR3</code>),
+          a single off-hand central bank remark, algorithmic liquidity sweep, or 8:30 AM ET economic print routinely causes
+          violent counter-trend spikes. Even when your macro thesis is dead right, those sharp wicks trigger tight stops
+          or induce emotional breakeven exits long before the profit target is reached.
+        </p>
+        <p>
+          <strong>Three-Month SOFR (<code>SR3</code>) calendar spreads</strong>—such as pairing adjacent or multi-quarter IMM
+          expirations (e.g., <code>SR3H7–SR3M7</code> or <code>SR3H7–SR3Z7</code>)—fundamentally alter the statistical
+          texture of the price series. Rather than reacting erratically to raw headline volatility, a SOFR calendar spread
+          tracks the <strong>gradual institutional repricing of the Federal Reserve’s quarterly rate path</strong>.
+        </p>
+
+        <h3>2. Three Structural Reasons SOFR Spreads Trend Smoothly</h3>
+        <p>
+          Unlike equity indices or outright bonds, forward money-market spreads are governed by institutional balance-sheet
+          mechanics that dampen erratic noise and foster clean, persistent directional swings:
+        </p>
+
+        <div class="grid-3" style="margin: 1.25rem 0;">
+          <div class="pillar-box">
+            <strong>A. Parallel Shock Cancellation</strong>
+            <span>
+              When an unexpected CPI or Non-Farm Payrolls release shifts the entire yield curve up or down by 12–15 bps,
+              both legs of an <code>SR3</code> spread move in the same direction. Because the spread measures
+              <code>P<sub>front</sub> &minus; P<sub>back</sub></code>, the parallel shock cancels out—removing the sudden
+              10-tick stop-hunt spikes that plague outright traders.
+            </span>
+          </div>
+          <div class="pillar-box">
+            <strong>B. Multi-Week Institutional Hedging Flows</strong>
+            <span>
+              Corporate treasurers, interest-rate swap desks, and commercial banks hedge multi-billion-dollar quarterly
+              funding exposures over days and weeks—not seconds. Their programmatic execution creates smooth, autocorrelated
+              drift along the forward curve rather than erratic mean-reverting chop.
+            </span>
+          </div>
+          <div class="pillar-box">
+            <strong>C. Scheduled FOMC Policy Anchoring</strong>
+            <span>
+              The Federal Reserve meets eight times per year on a fixed calendar. Between FOMC decisions, forward SOFR
+              spreads migrate steadily as market-implied cut or hike probabilities shift from one quarterly meeting
+              window to the next—producing readable, multi-day swing trajectories.
+            </span>
+          </div>
+        </div>
+
+        <h3>3. Low-Stress Holding: How Calm Equity Curves Help You Reach Full Targets</h3>
+        <p>
+          Capturing consistent profits in swing trading requires holding winning trades for <strong>5 to 15 trading days</strong>.
+          In outright futures, holding overnight across macro releases creates psychological stress because daily open-equity
+          swings can equal 50%–100% of your stop-loss in a matter of minutes.
+        </p>
+        <p>
+          In an <code>SR3</code> calendar spread, daily mark-to-market fluctuations on a 4-lot spread typically stay within
+          a calm <strong>1.0 to 2.5 basis points ($100 to $250 total)</strong> while building toward a
+          <strong>6.0 to 10.0 basis point ($600 to $1,000)</strong> profit target. Paired with CME Clearing's
+          <strong>80%–90% intra-commodity margin offsets</strong>, traders can attach Good-Til-Canceled (GTC) limit profit
+          targets and hard stop-loss brackets directly on the native CME Globex spread book (<code>0.25 bp = $6.25/tick</code>)
+          and let the position work without glued-to-the-screen anxiety.
+        </p>
+
+        <div class="callout-quote">
+          <strong>Psychological &amp; Execution Edge:</strong> When a spread trends smoothly in 0.25 bp increments without
+          violent headline whipsaws, you no longer feel forced to micro-manage stops or snatch 2-tick scratch profits.
+          Holding calmly to your predefined 6–8 bp target becomes a routine, repeatable habit.
+        </div>
+
+        <h3>4. Engineering a High-Consistency Monthly Win Rate</h3>
+        <p>
+          High monthly win rates in SOFR spread trading do not come from predicting every tick; they come from
+          <strong>strict trade selectivity, realistic basis-point targets, and ultra-low commission drag</strong>.
+          Instead of forcing 30 marginal trades a month, an end-of-day (EOD) quantitative process focuses on
+          <strong>3 to 5 high-probability setups per month</strong> where a stretched 60-day rolling Z-score
+          (<code>&plusmn;1.75&sigma;</code>) aligns with FOMC calendar catalysts:
+        </p>
+
+        <div class="table-wrap" style="margin-top: 1rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Monthly Win-Rate Pillar</th>
+                <th>Desk Rule / Quantitative Specification</th>
+                <th>How It Sustains Monthly Consistency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Selective Entry Filter</strong></td>
+                <td>Trade only when 60-day spread Z-score reaches <code>&le; &minus;1.75&sigma;</code> or <code>&ge; +1.75&sigma;</code></td>
+                <td>Avoids mid-range chop; enters only when forward curve slope is statistically stretched.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Achievable Profit Targets</strong></td>
+                <td>Target <code>+6.0 to +8.0 bps</code> ($150–$200/unit) with a <code>&minus;5.0 bps</code> ($125/unit) hard stop</td>
+                <td>Smooth forward-curve trends routinely travel 6–8 bps without requiring rare tail shocks.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Minimal Friction Drag</strong></td>
+                <td>Round-trip cost &approx; <code>$3.20/unit</code> (~0.5 ticks; $12.80 total on a 4-lot spread)</td>
+                <td>Commissions represent &lt;2% of gross target profit, keeping break-even hurdles tiny.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Accrual Window Discipline</strong></td>
+                <td>Close or roll before the front leg enters its final 3-month SOFR compounding window</td>
+                <td>Prevents daily SOFR fixings from dampening spread volatility near expiration.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Module 04: Step-by-Step User Guide Tutorial -->
+  <section id="tutorial" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Module 04 // Practical Desk Walkthrough</span>
         <h2>5-Step User Guide: From Setup to Execution</h2>
         <p>
           Follow this onboarding checklist before placing your first Three-Month SOFR calendar spread on CME Globex.
@@ -704,10 +889,11 @@
     </div>
   </section>
 
-  <section id="calculator" style="background: var(--bg-secondary);">
+  <!-- Module 05: Interactive Calculator -->
+  <section id="calculator">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Module 04 // Interactive Sandbox</span>
+        <span class="section-tag">Module 05 // Interactive Sandbox</span>
         <h2>SOFR Calendar Spread P&amp;L &amp; Tick Calculator</h2>
         <p>
           Test how basis-point spread changes, contract lot size, and commission drag translate into net dollar P&amp;L.
@@ -760,11 +946,11 @@
     </div>
   </section>
 
-  <!-- Section 5: Python & R SOFR (SR3) Calendar Spread Scanner -->
-  <section id="scanner">
+  <!-- Module 06: Python & R Scanner -->
+  <section id="scanner" style="background: var(--bg-secondary);">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Module 05 // Open-Core Quantitative Scanner</span>
+        <span class="section-tag">Module 06 // Open-Core Quantitative Scanner</span>
         <h2>Python &amp; R SOFR (SR3) Calendar Spread Scanner</h2>
         <p>
           Copy and run our end-of-day (EOD) scanner in <strong>Python</strong> (<code>pandas</code>/<code>numpy</code>) or
@@ -798,7 +984,6 @@ def generate_sample_sr3_strip(n_days=180, seed=42):
     """Generates daily IMM settlement prices for 4 consecutive SR3 expirations."""
     np.random.seed(seed)
     dates = pd.bdate_range(end="2026-12-18", periods=n_days)
-    # Simulate mean-reverting quarterly policy slope across H7, M7, U7, Z7
     base_rate = 3.85 + np.cumsum(np.random.normal(0, 0.025, n_days))
     slope = np.zeros(n_days)
     for t in range(1, n_days):
@@ -819,7 +1004,6 @@ def scan_sr3_calendar_spreads(df, pairs=None, lookback=60, z_thresh=1.75):
 
     rows = []
     for front, back in pairs:
-        # CME Globex quote convention: Front Price - Back Price
         spread_pts = df[front] - df[back]
         spread_bps = spread_pts * 100.0
         roll_mean = spread_bps.rolling(lookback).mean()
@@ -829,7 +1013,6 @@ def scan_sr3_calendar_spreads(df, pairs=None, lookback=60, z_thresh=1.75):
         curr_pts = spread_pts.iloc[-1]
         curr_bps = spread_bps.iloc[-1]
         curr_z = z_score.iloc[-1]
-        # Positive spread_pts => Front Price > Back Price => Front Rate < Back Rate
         implied_diff_bps = (df[back].iloc[-1] - df[front].iloc[-1]) * 100.0
 
         signal = "BUY SPREAD (Steepener)" if curr_z <= -z_thresh else (
@@ -919,11 +1102,11 @@ print(scan_tbl)</pre>
     </div>
   </section>
 
-  <!-- Section 6: Online References & Official Sources -->
-  <section id="references" style="background: var(--bg-secondary);">
+  <!-- Module 07: Online References & Official Sources -->
+  <section id="references">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Module 06 // Primary Documentation &amp; Citations</span>
+        <span class="section-tag">Module 07 // Primary Documentation &amp; Citations</span>
         <h2>Verified Online References &amp; Official Exchange Sources</h2>
         <p>
           Consult these primary central bank, exchange clearing, and market data resources for official contract
