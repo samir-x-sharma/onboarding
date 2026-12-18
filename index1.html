@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDM Analytics LLC — SOFR Futures &amp; Calendar Spread Onboarding Tutorial</title>
+  <style>
+    :root {
+      --bg-primary: #060d1a;
+      --bg-secondary: #0b162c;
+      --bg-card: #0f1e3a;
+      --bg-card-elevated: #132548;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --border-cyan: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-gold: #d4af37;
+      --accent-gold-bright: #fde047;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 13, 26, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.72rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.35rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover { color: var(--accent-gold); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #fde047, #d4af37);
+      color: #060d1a !important;
+      font-weight: 700 !important;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.82rem !important;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.25rem 1.5rem 3.75rem;
+      background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.12), transparent 44%),
+                  radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.08), transparent 46%),
+                  linear-gradient(180deg, #060d1a 0%, #0b162c 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      line-height: 1.18;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 span { color: var(--accent-gold); }
+
+    .hero p.lead {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fde047, #d4af37);
+      color: #060d1a;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.72rem 1.3rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-gold);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.72rem 1.3rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .spec-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 1.55rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .spec-card h2 {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .kv-list { list-style: none; font-size: 0.84rem; }
+    .kv-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.48rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+    .kv-list li span:first-child {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+    .kv-list li span:last-child {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; }
+
+    .section-head { max-width: 800px; margin-bottom: 2.2rem; }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+    .section-head p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.6rem;
+    }
+
+    .card.gold-border { border-color: var(--border-gold); }
+    .card h3 { font-family: var(--font-serif); font-size: 1.18rem; margin-bottom: 0.6rem; color: var(--text-primary); }
+    .card p { font-size: 0.89rem; color: var(--text-secondary); margin-bottom: 0.85rem; }
+
+    .formula-box {
+      background: #071021;
+      border: 1px solid var(--border-cyan);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+      margin: 0.85rem 0;
+      overflow-x: auto;
+    }
+
+    /* Step-by-Step User Guide */
+    .step-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 3.5px solid var(--accent-gold);
+      border-radius: 9px;
+      padding: 1.45rem;
+    }
+
+    .step-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-card h3 { font-family: var(--font-serif); font-size: 1.12rem; margin-bottom: 0.5rem; }
+    .step-card p { font-size: 0.88rem; color: var(--text-secondary); }
+
+    /* Interactive Calculator */
+    .calc-panel {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 1.8rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .input-group { margin-bottom: 1rem; }
+    .input-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+    .input-group input {
+      width: 100%;
+      background: #071021;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .calc-output {
+      background: #071021;
+      border: 1px solid var(--border-cyan);
+      border-radius: 9px;
+      padding: 1.35rem;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      font-size: 0.88rem;
+    }
+    .calc-row:last-child { border-bottom: none; }
+    .calc-row span:last-child {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-gold-bright);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 720px;
+    }
+
+    table.data-table th {
+      background: #091326;
+      color: var(--accent-gold);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 0.82rem 1rem;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    table.data-table td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+      color: var(--text-secondary);
+    }
+
+    /* References List */
+    .ref-list { list-style: none; }
+    .ref-list li {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.88rem;
+    }
+    .ref-list a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .ref-list a:hover { text-decoration: underline; color: var(--accent-gold); }
+    .ref-meta {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #040914;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .footer-wrap { max-width: 1240px; margin: 0 auto; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-3, .grid-2, .step-list, .calc-panel { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#" aria-label="SDM Analytics LLC SOFR Academy">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 88" width="242" height="49" role="img">
+          <defs>
+            <clipPath id="sdm-crest"><circle cx="44" cy="44" r="38.7" /></clipPath>
+            <linearGradient id="sdm-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE047" />
+              <stop offset="50%" stop-color="#D4AF37" />
+              <stop offset="100%" stop-color="#B45309" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(2, 0)">
+            <circle cx="44" cy="44" r="42.3" fill="#091326" stroke="url(#sdm-gold)" stroke-width="2.4" />
+            <circle cx="44" cy="44" r="38.7" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.9" />
+            <g clip-path="url(#sdm-crest)">
+              <polygon points="13,44 28,28 50,24 75,23 75,65 50,64 28,60 13,44" fill="#1E3A8A" fill-opacity="0.48" />
+              <polygon points="13,44 28,36 50,34 75,33.5 75,54.5 50,54 28,52 13,44" fill="#0284C7" fill-opacity="0.38" />
+              <line x1="13" y1="44" x2="75" y2="44" stroke="#94A3B8" stroke-width="0.8" stroke-dasharray="2.5,2" />
+              <polyline points="13,62 24,52 36,41 48,47 60,39 75,43" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.65" />
+              <polyline points="13,62 23,58 35,49 47,42 61,45 75,41" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55" />
+              <polyline points="13,63 24,53 35,44 47,46 60,42 75,44" fill="none" stroke="url(#sdm-gold)" stroke-width="2.1" stroke-linecap="round" />
+            </g>
+          </g>
+          <line x1="102" y1="16" x2="102" y2="72" stroke="#D4AF37" stroke-width="1.2" stroke-opacity="0.45" />
+          <text x="115" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800" letter-spacing="1.6" fill="#F8FAFC">SDM ANALYTICS</text>
+          <text x="116" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" letter-spacing="2.4" fill="#D4AF37">SOFR ONBOARDING</text>
+        </svg>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#what-is-sofr">What is SOFR?</a></li>
+          <li><a href="#advantages">Trader Advantages</a></li>
+          <li><a href="#tutorial">User Guide Tutorial</a></li>
+          <li><a href="#calculator">Spread Calculator</a></li>
+          <li><a href="#references">Online Sources</a></li>
+          <li><a href="mailto:ssharma.sdm@gmail.com?subject=SOFR%20Spread%20Onboarding%20Question" class="nav-cta">Ask Research Desk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Educational Onboarding &amp; User Guide • STIR Derivatives</span>
+        <h1>Understanding <span>SOFR Futures</span> &amp; Calendar Spread Trading</h1>
+        <p class="lead">
+          A complete step-by-step onboarding guide from <strong>SDM Analytics LLC</strong> explaining how the
+          Secured Overnight Financing Rate (SOFR) works, why CME Three-Month SOFR (<code>SR3</code>) futures anchor
+          global short-term interest rate markets, and how independent traders use calendar spreads to isolate
+          Federal Reserve policy expectations with high capital efficiency.
+        </p>
+        <div class="hero-actions">
+          <a href="#tutorial" class="btn-primary">Start 5-Step Onboarding Guide</a>
+          <a href="#references" class="btn-secondary">View Official NY Fed &amp; CME Sources</a>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h2>CME Three-Month SOFR (SR3) Quick Specs</h2>
+        <ul class="kv-list">
+          <li><span>EXCHANGE / VENUE</span><span>CME Group (Globex)</span></li>
+          <li><span>TICKER SYMBOL</span><span>SR3 (Quarterly IMM Months)</span></li>
+          <li><span>UNDERLYING BENCHMARK</span><span>Compounded Daily SOFR (NY Fed)</span></li>
+          <li><span>NOTIONAL / BPV</span><span>$1,000,000 &bull; $25.00 per 1.0 bp</span></li>
+          <li><span>PRICE QUOTATION</span><span>100.00 minus Implied Rate R</span></li>
+          <li><span>MIN TICK (OUTRIGHT)</span><span>0.005 (0.5 bp = $12.50)</span></li>
+          <li><span>MIN TICK (SPREADS)</span><span>0.0025 (0.25 bp = $6.25)</span></li>
+          <li><span>SETTLEMENT</span><span>Cash-Settled to Compounded SOFR</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: What is SOFR? -->
+  <section id="what-is-sofr">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Module 01 // Benchmark &amp; Contract Mechanics</span>
+        <h2>What Are SOFR and SOFR Futures?</h2>
+        <p>
+          Published daily by the Federal Reserve Bank of New York, the <strong>Secured Overnight Financing Rate (SOFR)</strong>
+          is a broad measure of the cost of borrowing cash overnight collateralized by U.S. Treasury securities in the
+          tri-party and bilateral repurchase agreement (repo) markets.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Transaction-Backed Benchmark</h3>
+          <p>
+            Unlike legacy LIBOR—which relied on discretionary bank panel submissions—SOFR is anchored in over
+            <strong>$1 trillion+ in daily observable U.S. Treasury repo transactions</strong>, making it virtually
+            immune to manipulation and closely tied to the Federal Reserve's target federal funds range.
+          </p>
+        </div>
+
+        <div class="card gold-border">
+          <h3>2. IMM Index Pricing Convention</h3>
+          <p>
+            Three-Month SOFR futures (<code>SR3</code>) are quoted on an International Monetary Market (IMM) index basis:
+          </p>
+          <div class="formula-box">Price = 100.0000 &minus; R<sub>implied</sub></div>
+          <p style="margin-bottom:0;">
+            If the market expects compounded SOFR over the 3-month reference quarter to average <strong>4.25%</strong>,
+            <code>SR3</code> trades at <strong>95.7500</strong>. Falling rates push prices up; rising rates push prices down.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>3. What Is a SOFR Calendar Spread?</h3>
+          <p>
+            A calendar spread simultaneously buys one <code>SR3</code> contract expiration and sells another
+            (e.g., <strong>Long SR3H27 / Short SR3M27</strong>). Instead of betting on the absolute level of interest rates,
+            you are trading the <strong>slope of the forward money-market curve</strong> between two FOMC windows.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Advantages of Trading SOFR Spreads -->
+  <section id="advantages" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Module 02 // Why Spreads Beat Outrights</span>
+        <h2>Key Advantages for Independent &amp; Retail Traders</h2>
+        <p>
+          Trading outright short-term interest rate (STIR) futures exposes accounts to sudden macro headlines.
+          Structuring positions as CME native calendar spreads unlocks four structural advantages.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 1.75rem;">
+        <div class="card">
+          <h3>1. Up to 80%–90% CME Margin Reductions</h3>
+          <p>
+            Because adjacent quarterly <code>SR3</code> expirations are strongly correlated, CME Clearing recognizes
+            the offsetting risk in intra-commodity calendar spreads. Traders post only a small fraction of outright
+            maintenance margin, allowing a $10,000–$25,000 account to hold multi-lot spread positions comfortably.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>2. Insulation from Parallel Rate Shocks</h3>
+          <p>
+            If an unexpected CPI or Non-Farm Payrolls print shifts the entire yield curve up or down by 15 basis points,
+            an outright <code>SR3</code> position suffers an immediate $375 per-contract swing. In a calendar spread,
+            both legs move together, isolating only the relative steepening or flattening between the two quarters.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>3. Quarter-Tick (0.25 bp) Spread Granularity</h3>
+          <p>
+            While outright <code>SR3</code> contracts trade in 0.50 basis point increments ($12.50/tick), CME Globex
+            calendar spread books trade in <strong>0.25 basis point ticks ($6.25/tick)</strong> with deep institutional
+            liquidity—enabling tight limit-order execution and granular risk management.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>4. Clear FOMC &amp; Policy Path Catalysts</h3>
+          <p>
+            SOFR calendar spreads directly price the pace of Federal Reserve rate cuts or hikes across consecutive
+            quarters (e.g., Q1 vs. Q3). Trades can be anchored around scheduled FOMC dot-plot releases, end-of-day
+            settlement Z-scores, and CFTC positioning extremes without staring at intraday charts.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Comparison Dimension</th>
+              <th>Outright SR3 Contract</th>
+              <th>SR3 Calendar Spread (e.g., Mar vs. Jun)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Primary Risk Exposure</strong></td><td>Absolute interest rate level (high directional variance)</td><td><strong>Forward curve slope</strong> between two quarterly FOMC windows</td></tr>
+            <tr><td><strong>Minimum Price Increment</strong></td><td>0.50 bp ($12.50 per contract)</td><td><strong>0.25 bp ($6.25 per spread)</strong> on native Globex ICS book</td></tr>
+            <tr><td><strong>Capital / Margin Efficiency</strong></td><td>Full outright initial &amp; maintenance margin</td><td><strong>Up to 80%–90% CME intra-commodity margin offset</strong></td></tr>
+            <tr><td><strong>Macro Release Gap Risk</strong></td><td>High (exposed to parallel curve shifts on CPI/NFP)</td><td><strong>Hedged</strong> against parallel shifts; sensitive to policy pace</td></tr>
+            <tr><td><strong>Execution Mechanics</strong></td><td>Single outright order book</td><td><strong>Single atomic spread order</strong> (zero legging risk)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Step-by-Step User Guide Tutorial -->
+  <section id="tutorial">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Module 03 // Practical Desk Walkthrough</span>
+        <h2>5-Step User Guide: From Setup to Execution</h2>
+        <p>
+          Follow this onboarding checklist before placing your first Three-Month SOFR calendar spread on CME Globex.
+        </p>
+      </div>
+
+      <div class="step-list">
+        <div class="step-card">
+          <span class="step-badge">Step 01 • Contract Selection</span>
+          <h3>Identify the Active Policy Window</h3>
+          <p>
+            Select two quarterly IMM contracts (March <code>H</code>, June <code>M</code>, September <code>U</code>,
+            December <code>Z</code>) spanning your macro thesis. A 1-quarter spread (e.g., <code>SR3H7-SR3M7</code>)
+            captures a 3-month FOMC shift, while a 4-quarter spread (e.g., <code>SR3H7-SR3H8</code>) captures a full-year policy cycle.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-badge">Step 02 • Direction &amp; Quote Reading</span>
+          <h3>Understand Buying vs. Selling the Spread</h3>
+          <p>
+            On CME Globex, a calendar spread is quoted as <strong>Front Leg Price minus Back Leg Price</strong>.
+            <strong>Buying the spread</strong> (Long Front / Short Back) profits when front-month rates fall faster
+            than deferred rates (curve steepening / earlier Fed cuts). <strong>Selling the spread</strong> profits when
+            near-term rates stay higher for longer (curve flattening).
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-badge">Step 03 • Native Spread Routing</span>
+          <h3>Use the Exchange Native Spread Book</h3>
+          <p>
+            Never "leg into" a SOFR spread by submitting two separate outright orders. Always select the exchange-listed
+            calendar spread ticker (e.g., <code>SR3H7-SR3M7</code>) in Tradovate, NinjaTrader, or thinkorswim so CME's
+            matching engine fills both legs simultaneously at your exact limit price.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-badge">Step 04 • Position Sizing &amp; Commission Math</span>
+          <h3>Size by Basis-Point Value ($25/bp)</h3>
+          <p>
+            Every 1.00 basis point (<code>0.0100</code>) move in a 1-lot <code>SR3</code> calendar spread equals
+            <strong>$25.00</strong> (4 ticks &times; $6.25). Account for round-trip exchange/broker commissions
+            (~$2.50–$3.50 per 2-leg spread unit, roughly 0.5 ticks) and size stops in clear basis-point thresholds
+            (e.g., 6.0 bps = $150 risk per spread).
+          </p>
+        </div>
+
+        <div class="step-card" style="grid-column: 1 / -1;">
+          <span class="step-badge">Step 05 • Reference Quarter Expiration Check</span>
+          <h3>Monitor the Accrual Window Ahead of Settlement</h3>
+          <p>
+            Unlike Treasury note futures that deliver physical bonds, <code>SR3</code> contracts cash-settle against
+            compounded daily SOFR over a 3-month reference quarter. Once the front contract enters its 3-month
+            accrual window, daily SOFR fixings gradually lock in part of its value, reducing its sensitivity to future
+            Fed meetings. Active spread traders typically roll or close positions before the front leg enters its final accrual month.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Interactive SOFR Spread P&L & Tick Calculator -->
+  <section id="calculator" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Module 04 // Interactive Sandbox</span>
+        <h2>SOFR Calendar Spread P&amp;L &amp; Tick Calculator</h2>
+        <p>
+          Test how basis-point spread changes, contract lot size, and commission drag translate into net dollar P&amp;L.
+        </p>
+      </div>
+
+      <div class="calc-panel">
+        <div>
+          <div class="input-group">
+            <label for="entrySpread">Entry Spread Price (Front &minus; Back, e.g., -0.1500)</label>
+            <input type="number" id="entrySpread" step="0.0025" value="-0.1500" oninput="calcSofr()" />
+          </div>
+          <div class="input-group">
+            <label for="exitSpread">Exit Spread Price (Front &minus; Back, e.g., -0.0700)</label>
+            <input type="number" id="exitSpread" step="0.0025" value="-0.0700" oninput="calcSofr()" />
+          </div>
+          <div class="input-group">
+            <label for="lots">Number of Spread Units (1 Lot = 1 Front vs. 1 Back)</label>
+            <input type="number" id="lots" min="1" max="500" value="4" oninput="calcSofr()" />
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label for="commPerSpread">Round-Trip Commission per Spread Unit ($)</label>
+            <input type="number" id="commPerSpread" step="0.10" value="3.20" oninput="calcSofr()" />
+          </div>
+        </div>
+
+        <div class="calc-output">
+          <div class="calc-row">
+            <span>Spread Move (Basis Points)</span>
+            <span id="outBps">+8.00 bps</span>
+          </div>
+          <div class="calc-row">
+            <span>Quarter-Ticks Captured (0.25 bp/tick)</span>
+            <span id="outTicks">+32 ticks</span>
+          </div>
+          <div class="calc-row">
+            <span>Gross Dollar P&amp;L ($25/bp per unit)</span>
+            <span id="outGross">$800.00</span>
+          </div>
+          <div class="calc-row">
+            <span>Total Round-Trip Commission Drag</span>
+            <span id="outComm">-$12.80</span>
+          </div>
+          <div class="calc-row">
+            <span>Net Realized P&amp;L (Long Spread)</span>
+            <span id="outNet">$787.20</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Online References & Official Sources -->
+  <section id="references">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Module 05 // Primary Documentation &amp; Citations</span>
+        <h2>Verified Online References &amp; Official Exchange Sources</h2>
+        <p>
+          Consult these primary central bank, exchange clearing, and market data resources for official contract
+          rulebooks, daily SOFR fixings, and margin offset tables.
+        </p>
+      </div>
+
+      <ul class="ref-list">
+        <li>
+          <a href="https://www.newyorkfed.org/markets/reference-rates/sofr" target="_blank" rel="noopener noreferrer">
+            Federal Reserve Bank of New York — Secured Overnight Financing Rate (SOFR) Data &amp; Methodology
+          </a>
+          <span class="ref-meta">Official daily SOFR rate fixings, transaction volume percentiles, and Alternative Reference Rates Committee (ARRC) documentation.</span>
+        </li>
+        <li>
+          <a href="https://www.cmegroup.com/markets/interest-rates/stirs/three-month-sofr.contractSpecs.html" target="_blank" rel="noopener noreferrer">
+            CME Group — Three-Month SOFR (SR3) Futures Contract Specifications
+          </a>
+          <span class="ref-meta">Authoritative contract size ($1M), tick increments (0.005 outright / 0.0025 spread), IMM quarterly listing cycle, and final settlement rules.</span>
+        </li>
+        <li>
+          <a href="https://www.cmegroup.com/markets/interest-rates/stirs/three-month-sofr.margins.html" target="_blank" rel="noopener noreferrer">
+            CME Group — Three-Month SOFR (SR3) Outright &amp; Intra-Commodity Spread Margins
+          </a>
+          <span class="ref-meta">Live CME Clearing initial/maintenance margin requirements and inter-month calendar spread margin credit schedules.</span>
+        </li>
+        <li>
+          <a href="https://www.cmegroup.com/education/courses/introduction-to-sofr.html" target="_blank" rel="noopener noreferrer">
+            CME Institute — Introduction to SOFR Futures &amp; STIR Spread Trading Course
+          </a>
+          <span class="ref-meta">Interactive exchange tutorials covering compounded vs. simple interest conventions, butterfly spreads, and pack/bundle mechanics.</span>
+        </li>
+        <li>
+          <a href="https://www.cmegroup.com/tools-information/quikstrike/options-calculator.html" target="_blank" rel="noopener noreferrer">
+            CME Group — FedWatch Tool &amp; SOFR Forward Curve Analytics
+          </a>
+          <span class="ref-meta">Market-implied FOMC meeting probabilities derived directly from CME Fed Funds and Three-Month SOFR futures prices.</span>
+        </li>
+        <li>
+          <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm" target="_blank" rel="noopener noreferrer">
+            U.S. Commodity Futures Trading Commission (CFTC) — Traders in Financial Futures (TFF) Reports
+          </a>
+          <span class="ref-meta">Weekly Friday institutional positioning breakdown (Dealer, Asset Manager, Leveraged Money) in CME Three-Month SOFR futures.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-wrap">
+      <p style="margin-bottom: 0.65rem; color: var(--text-secondary);">
+        <strong>SDM Analytics LLC</strong> &bull; New York, NY &bull; Samir Sharma, Founder &amp; Principal Researcher &bull;
+        Contact: <a href="mailto:ssharma.sdm@gmail.com" style="color: var(--accent-gold); text-decoration: none;">ssharma.sdm@gmail.com</a>
+      </p>
+      <p style="font-size: 0.74rem; color: #64748b;">
+        <strong>Educational &amp; CFTC Rule 4.41 Disclosure:</strong> This onboarding portal is published by SDM Analytics LLC
+        strictly for educational and informational purposes under Section 202(a)(11)(D) of the Investment Advisers Act of 1940
+        and CFTC Rule 4.14(a)(9). Nothing herein constitutes personalized investment or commodity trading advice. Futures and
+        calendar spread trading involve substantial risk of loss and are not suitable for all investors.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function calcSofr() {
+      const entry = parseFloat(document.getElementById('entrySpread').value) || 0;
+      const exit  = parseFloat(document.getElementById('exitSpread').value) || 0;
+      const lots  = parseInt(document.getElementById('lots').value, 10) || 1;
+      const comm  = parseFloat(document.getElementById('commPerSpread').value) || 0;
+
+      const diffPoints = exit - entry;
+      const bps = diffPoints * 100.0;
+      const ticks = Math.round(bps / 0.25);
+      const gross = bps * 25.0 * lots;
+      const totalComm = comm * lots;
+      const net = gross - totalComm;
+
+      const signBps = bps >= 0 ? '+' : '';
+      const signTicks = ticks >= 0 ? '+' : '';
+
+      document.getElementById('outBps').textContent = `${signBps}${bps.toFixed(2)} bps`;
+      document.getElementById('outTicks').textContent = `${signTicks}${ticks} ticks`;
+      document.getElementById('outGross').textContent = `$${gross.toFixed(2)}`;
+      document.getElementById('outComm').textContent = `-$${totalComm.toFixed(2)}`;
+      document.getElementById('outNet').textContent = `$${net.toFixed(2)}`;
+    }
+    calcSofr();
+  </script>
+</body>
+</html>
